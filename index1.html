@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Chefs</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style1.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+ <header class="navbar">
+  <div class="logo">
+    <a href="index1.html"><img src="/Resources/logo.png" alt="Logo" /></a>
+  </div>
+
+  <nav class="nav-links" id="navLinks">
+    <a href='index1.html'>HOME</a>
+    <a href="https://www.ordermeal.co.nz/">MENU</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <button class="order-btn">Order Online</button>
+  <div class="menu-icon" id="menuIcon">☰</div>
+</header>
+<script>
+  const menuIcon = document.getElementById("menuIcon");
+  const navLinks = document.getElementById("navLinks");
+
+  menuIcon.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+  // Close menu when clicking a link (mobile UX)
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+    });
+  });
+</script>
+    <!-- NAVBAR ENDS HERE --> 
+
+<div class="carousel">
+  <div class="carousel-track">
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1">
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
+    </div>
+  </div>
+
+  <button class="carousel-btn prev">&#10094;</button>
+  <button class="carousel-btn next">&#10095;</button>
+
+  <div class="dots"></div>
+</div>
+
+<script>
+const track = document.querySelector(".carousel-track");
+const slides = document.querySelectorAll(".slide");
+const nextBtn = document.querySelector(".next");
+const prevBtn = document.querySelector(".prev");
+const dotsContainer = document.querySelector(".dots");
+
+let index = 0;
+
+/* Create dots */
+slides.forEach((_, i) => {
+  const dot = document.createElement("span");
+  if (i === 0) dot.classList.add("active");
+  dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dots span");
+
+function updateCarousel() {
+  track.style.transform = `translateX(-${index * 100}%)`;
+  dots.forEach(dot => dot.classList.remove("active"));
+  dots[index].classList.add("active");
+}
+
+nextBtn.onclick = () => {
+  index = (index + 1) % slides.length;
+  updateCarousel();
+};
+
+prevBtn.onclick = () => {
+  index = (index - 1 + slides.length) % slides.length;
+  updateCarousel();
+};
+
+dots.forEach((dot, i) => {
+  dot.onclick = () => {
+    index = i;
+    updateCarousel();
+  };
+});
+
+/* Auto Slide */
+setInterval(() => {
+  index = (index + 1) % slides.length;
+  updateCarousel();
+}, 3500);
+</script>
+    <!-- MENU SECTION (NOW CORRECTLY AFTER HERO) -->
+    <section class="menu-showcase">
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="./Resources/menu3.jpg" alt="Gnocchi with almonds" />
+          <a href="https://www.ordermeal.co.nz/the-chefs-howick/#menu5211"
+            >Entree</a
+          >
+        </article>
+
+        <article class="menu-card">
+          <img src="./Resources/menu4.jpg" alt="Mini spinach ravioli" />
+          <a href="https://www.ordermeal.co.nz/the-chefs-howick/#menu5212"
+            >Mains</a
+          >
+        </article>
+
+        <article class="menu-card">
+          <img src="./Resources/book-table.jpg" alt="Lasagna" />
+          <a href="#reservation-section">Book Now</a>
+        </article>
+
+        <article class="menu-card">
+          <img src="./Resources/contact.jpg" alt="Carbonara spaghetti" />
+          <a href="#site-footer">Contact Us</a>
+        </article>
+      </div>
+    </section>
+    <section class="experience-section" id="about">
+      <div class="experience-container">
+        <h2 class="experience-title">Experience The Chefs Indian</h2>
+
+        <p class="experience-subtitle">
+          The Chefs Indian, located at 30 Union Road, Howick, Auckland 2014, New
+          Zealand, is a delightful dining destination for lovers of Indian
+          cuisine.
+        </p>
+
+        <div class="experience-grid">
+          <div class="experience-card">
+            <h3>Authentic Recipes</h3>
+            <p>
+              Our dishes are prepared using traditional Indian recipes, fresh
+              ingredients, and time-honored cooking techniques.
+            </p>
+          </div>
+
+          <div class="experience-card">
+            <h3>BYOW Licensed</h3>
+            <p>
+              Enjoy your favorite wine with your meal — we’re proudly licensed
+              for Bring Your Own Wine.
+            </p>
+          </div>
+
+          <div class="experience-card">
+            <h3>Warm Ambience</h3>
+            <p>
+              A welcoming space designed for family dinners, celebrations, and
+              relaxed evenings with friends.
+            </p>
+          </div>
+        </div>
+
+        <div class="experience-actions">
+          <a href="#reservation-section" class="experience-btn primary">
+            Book a Table
+          </a>
+          <a
+            href="https://www.ordermeal.co.nz/the-chefs-howick/"
+            class="experience-btn outline"
+          >
+            View Menu
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="reservation-section" class="reservation-section">
+      <div class="reservation-container">
+        <h2>Make a table reservation with The Chefs Indian Howick</h2>
+
+        <form id="reservationForm">
+          <!-- Date -->
+          <div class="field">
+            <label>
+              <span class="icon">📅</span>
+              <input type="date" id="resDate" required />
+            </label>
+          </div>
+
+          <!-- Time -->
+          <div class="field">
+            <label>
+              <span class="icon">⏰</span>
+              <select id="resTime" required>
+                <option value="">Select time</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>6:00 PM</option>
+                <option>7:00 PM</option>
+                <option>8:00 PM</option>
+                <option>9:00 PM</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Guests -->
+          <div class="field">
+            <label>
+              <span class="icon">👤</span>
+              <select id="resGuests" required>
+                <option value="">Select guests</option>
+                <option>1 person</option>
+                <option>2 people</option>
+                <option>3 people</option>
+                <option>4 people</option>
+                <option>5 people</option>
+                <option>6+ people</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="next-btn">Next</button>
+        </form>
+
+        <p id="successMsg" class="success-msg"></p>
+      </div>
+    </section>
+
+    <footer id="contact" class="site-footer">
+      <div class="footer-inner">
+        <!-- LEFT: CONTACT -->
+        <div class="footer-contact">
+          <h3>CONTACT</h3>
+          <p><strong>Phone:</strong> <span>09 600 2270</span></p>
+          <p><strong>Address:</strong> 30 Union Road<br />Howick</p>
+        </div>
+
+        <!-- RIGHT: OPENING HOURS + BUTTONS -->
+        <div class="footer-hours">
+          <h3>OPENING HOURS</h3>
+          <p>
+            <strong>Monday to Sunday :</strong> 11:30 AM - 02:30 PM & 05:00 PM -
+            10:30 PM
+          </p>
+
+          <a
+            href="https://www.ordermeal.co.nz/the-chefs-howick/"
+            class="btn-order"
+            >Order Online Now</a
+          >
+
+          <div class="app-buttons">
+            <a href="#"
+              ><img src="./Resources/google-play.png" alt="Google Play"
+            /></a>
+            <a href="#"
+              ><img src="./Resources/app-store.png" alt="App Store"
+            /></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
